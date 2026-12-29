@@ -1,15 +1,15 @@
 #include <stdio.h>
 
-int f(int a, int b)
+int comd(int num, int sel)
 {
-    if (b == 0 || b == a) return 1;
-    return f(a - 1, b - 1) + f(a - 1, b);
+    if (sel == 0 || sel == num) return 1;
+    return comd(num - 1, sel - 1) + comd(num - 1, sel);
 }
 
 int main(void)
 {
-    int x, y;
-    if (scanf("%d %d", &x, &y) != 2) return 0;
-    printf("%d\n", f(x, y));
+    int total, pick;
+    if (scanf("%d %d", &total, &pick) != 2) return 0;
+    printf("%d\n", comd(total, pick));
     return 0;
 }
